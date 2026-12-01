@@ -1,0 +1,88 @@
+LSB IMAGE STEGANOGRAPHY IN C
+Ajinkya Ananda Mhangore
+01-12-2026
+
+1. What goes in and what comes out
+
+Encoding takes a 24-bit BMP and a non-empty file with an extension. It creates
+a new BMP. Decoding takes that new BMP and creates a new copy of the hidden
+file. The application opens its inputs in binary mode. Bytes such as a zero or
+a line break are preserved. Two characters on screen can represent different
+numbers of bytes depending on their text encoding.
+
+In the included example, note.txt is 27 ASCII bytes with no final line break.
+It reads "Hello from Ajinkya Mhangore". The note can be edited in VS Code.
+The byte count in the terminal changes when the file contents change.
+
+2. How the command is handled
+
+test_encode.c contains main(). The first argument is -e to encode or -d to
+decode. Each mode accepts an optional output name and an optional -p marker.
+The encoder and decoder use common.c to check the BMP and walk over its
+colour bytes in the same order.
+
+3. On-disk layout
+
+An ordinary encoded image starts with the original BMP header. Its pixel data
+carries the following fields. Each stored data byte uses eight colour bytes.
+
+    Field                    Default example
+    Signature                #*  (two ASCII bytes)
+    Extension length         00 00 00 04
+    Extension                .txt
+    Hidden file size         00 00 00 1B  (27 in decimal)
+    File contents            The 27 original bytes
+
+Four-byte lengths are stored most significant byte first. When -p is used,
+the signature section instead contains a four-byte marker length followed
+by the marker bytes. The same marker must be supplied when decoding. The
+filename before the extension is not stored. A requested output name without
+an extension receives the stored extension.
+
+4. Worked example
+
+The cover is 1024 pixels wide and 768 pixels high. Each pixel supplies three
+colour bytes. The default marker and .txt fields use 14 hidden bytes before
+the message. Row padding and header bytes are excluded from capacity.
+
+    Colour bytes              1024 x 768 x 3 = 2,359,296
+    Hidden bytes available    2,359,296 / 8 = 294,912
+    Maximum default .txt      294,912 - 14 = 294,898 message bytes
+    This example              (14 + 27) x 8 = 328 colour bytes used
+
+Of those 328 colour bytes, 178 actually changed and 150 already had the
+required low bit. Each change was exactly one level. Both BMP files were
+2,359,351 bytes long.
+
+5. Sample run
+
+    Encoded 27 bytes into my_picture.bmp
+    Decoded 27 bytes into answer.txt
+
+The two lines above are the last lines of a successful encode and decode.
+On Ubuntu or WSL, cmp note.txt answer.txt returns status 0 if every byte
+matches. In PowerShell, fc.exe /b note.txt answer.txt compares the bytes.
+The README gives the full build and run commands for both terminals.
+
+6. Boundaries
+
+A supported carrier is an uncompressed 24-bit BMP. The extension on the
+hidden file is a dot followed by 1 to 15 letters or digits. Sizes in the
+hidden format are 32 bits. The actual limit for a given file depends on
+the cover capacity. The encoder copies bytes before the pixel offset,
+row padding, the unused pixels and any trailing data.
+
+A marker lets the decoder identify the expected format. The payload remains
+readable to anyone who understands it. The format has no built-in checksum
+or encryption. A byte comparison with the original can detect differences.
+
+7. What to check if a run fails
+
+Use my_picture.bmp as the decoder input after encoding. A plain cover or
+an incorrect custom marker gives a signature mismatch. If a destination
+already exists, use a fresh name and use that same image name for decoding.
+If the compiler reports an undefined reference, compile the four .c files
+together as shown in the README.
+
+For repeatable verification on Ubuntu or WSL, run make test. Each run writes
+its own temporary output files. GitHub Actions repeats the same checks on Linux.

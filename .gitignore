@@ -1,0 +1,11 @@
+/lsb_steg
+*.exe
+*.o
+*.out
+/.vscode/
+/my_picture.bmp
+/answer.txt
+/steged_img.bmp
+/decoded.txt
+/marked.bmp
+/restored.txt
