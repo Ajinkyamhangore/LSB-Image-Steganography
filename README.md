@@ -5,6 +5,7 @@ I built this command-line project during my Advanced Embedded Systems training a
 ## Demo
 
 https://github.com/Ajinkyamhangore/LSB-Image-Steganography/releases/download/v1.0.0/Screen.Recording.2026-12-01.164135.mp4
+
 ![The original BMP and the encoded BMP look alike. The 27-byte sample was recovered exactly.](docs/before-after.png)
 
 The included `note.txt` contains **Hello from Ajinkya Mhangore**. In this run, 178 colour values changed by one level each. Both pictures were 2,359,351 bytes, and the recovered file matched the original byte for byte. The preview shows the original BMP and the encoded copy at a smaller display size.
