@@ -3,7 +3,7 @@
 I built this command-line project during my Advanced Embedded Systems training at Emertxe. It hides a file inside a 24-bit BMP picture and recovers the original bytes using C.
 
 ## Demo
-
+https://private-user-images.githubusercontent.com/293743918/724920187-4f26594b-edf4-4034-ba46-b5fb01b42c67.mp4?jwt=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmF3LmdpdGh1YnVzZXJjb250ZW50LmNvbSIsImtleSI6ImtleTUiLCJleHAiOjE3OTYxMjQ2MzUsIm5iZiI6MTc5NjEyNDMzNSwicGF0aCI6Ii8yOTM3NDM5MTgvNzI0OTIwMTg3LTRmMjY1OTRiLWVkZjQtNDAzNC1iYTQ2LWI1ZmIwMWI0MmM2Ny5tcDQ_WC1BbXotQWxnb3JpdGhtPUFXUzQtSE1BQy1TSEEyNTYmWC1BbXotQ3JlZGVudGlhbD1BS0lBVkNPRFlMU0E1M1BRSzRaQSUyRjIwMjYxMjAxJTJGdXMtZWFzdC0xJTJGczMlMkZhd3M0X3JlcXVlc3QmWC1BbXotRGF0ZT0yMDI2MTIwMVQxMTI1MzVaJlgtQW16LUV4cGlyZXM9MzAwJlgtQW16LVNpZ25hdHVyZT05MjE1MGU0Yjg5YTM2MzIxMDA4MzA2ODM2MTU2Nzk4MDZlMDBkYTNhNDJhOGRkMzYwNmMzYzg2YWIwYTgyZjc2JlgtQW16LVNpZ25lZEhlYWRlcnM9aG9zdCZyZXNwb25zZS1jb250ZW50LXR5cGU9dmlkZW8lMkZtcDQifQ.Evfn93K6y2pFikc89K0JKrdOaYsLkQYeqkWvqpds05Q
 ![The original BMP and the encoded BMP look alike. The 27-byte sample was recovered exactly.](docs/before-after.png)
 
 The included `note.txt` contains **Hello from Ajinkya Mhangore**. In this run, 178 colour values changed by one level each. Both pictures were 2,359,351 bytes, and the recovered file matched the original byte for byte. The preview shows the original BMP and the encoded copy at a smaller display size.
